@@ -1,0 +1,23 @@
+name: DEF-001 regression
+on:
+  push:
+    branches: ['ai-fix/**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  regression:
+    name: Independent and generated regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile publishing source
+        run: python -m py_compile publisher.py
+      - name: Independent publishing contracts
+        run: python -m unittest discover -s tests -p test_contract.py -v
+      - name: AI-generated supplementary regression
+        run: python -m unittest discover -s tests -p test_ai_generated_retry.py -v
