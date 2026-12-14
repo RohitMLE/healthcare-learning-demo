@@ -3,7 +3,7 @@
 
 def deliver(base_url, token, payload, post):
     response = post(
-        base_url + "/internal/catalog",
+        base_url + "/internal/catalog/idempotent",
         json=payload,
         headers={"X-Internal-Token": token},
         timeout=20,
